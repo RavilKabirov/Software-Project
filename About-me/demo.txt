@@ -1,0 +1,10 @@
+PROJECT: Ravil Kabirov - personal portfolio
+PUBLIC HTTPS URL: TODO - https://24b031823.freedev.app/
+FINAL COMMIT ID: TODO - ---
+LOGIN CREDENTIALS: None. The site has no login.
+KNOWN LIMITATIONS:
+- Browser autoplay with sound can be blocked; visitors may need to press Play.
+- Owner reports that the pre-deployment manual checks passed; repeat checks on the hosted HTTPS site after deployment.
+- Achievements are intentionally omitted. The Quick Facts section now includes КГУОШ №50.
+- Owner confirms publication rights for the submitted media.
+

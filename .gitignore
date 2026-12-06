@@ -1,0 +1,10 @@
+# Angular and Node generated files
+**/node_modules/
+**/dist/
+**/.angular/
+**/coverage/
+**/tmp/
+**/__pycache__/
+
+# Local hosting package is generated from the source build and is too large for source control.
+About-me/output/submission/05_Hosting_Build.zip

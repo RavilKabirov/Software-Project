@@ -1,0 +1,171 @@
+<header class="site-header">
+  <a class="site-brand" href="#top"><img src="/images/planet-logo-crop.png" alt="">{{ t.brand }}</a>
+  <nav class="header-nav" [attr.aria-label]="t.mainNavigation">
+    <a href="#profile">{{ t.headerHome }}</a>
+    <a href="#projects">{{ t.headerProjects }}</a>
+    <a href="#interests">{{ t.headerInterests }}</a>
+  </nav>
+</header>
+
+<section class="landing-hero" id="top" aria-labelledby="landing-title">
+  <div class="landing-copy">
+    <p class="landing-kicker">{{ t.landingKicker }}</p>
+    <h1 id="landing-title">{{ t.landingTitle }}</h1>
+    <p class="landing-subtitle">{{ t.tagline }}</p>
+    <a class="landing-scroll" href="#profile">{{ t.scroll }} <span>↓</span></a>
+  </div>
+</section>
+
+<div class="desktop-shell" id="profile">
+  <main class="site-window" [attr.aria-label]="t.personalWebsite">
+    <header class="titlebar">
+      <div class="window-title"><span class="title-mark">◈</span> {{ t.taskTitle }}</div>
+      <div class="window-controls" aria-hidden="true"><span>_</span><span>□</span><span class="close">×</span></div>
+    </header>
+    <div class="menubar">@for (item of t.menu; track item) { <span>{{ item }}</span> }</div>
+    <div class="toolbar">
+      <span class="toolbar-arrow">‹</span><span class="toolbar-arrow disabled">›</span><span class="toolbar-divider"></span><span class="toolbar-home">⌂</span>
+      <span class="address-label">{{ locale === 'en' ? 'Address' : locale === 'ru' ? 'Адрес' : 'Мекенжай' }}</span>
+      <div class="address-field"><span>◉</span> my-world.local/home <span class="address-go">{{ locale === 'en' ? 'Go' : locale === 'ru' ? 'Перейти' : 'Өту' }}</span></div>
+      <div class="language-control">
+        <button type="button" class="language-button" (click)="toggleLanguageMenu()" [attr.aria-expanded]="isLanguageMenuOpen" [attr.aria-label]="t.chooseLanguage"><span class="language-globe">◎</span> {{ locale.toUpperCase() }} <span class="language-caret">▼</span></button>
+        @if (isLanguageMenuOpen) { <div class="language-menu">@for (language of languages; track language.code) { <button type="button" [class.current]="language.code === locale" (click)="setLocale(language.code)">{{ language.label }}</button> }</div> }
+      </div>
+    </div>
+
+    <div class="window-content">
+      <div class="language-control">
+        <button type="button" class="language-button" (click)="toggleLanguageMenu()" [attr.aria-expanded]="isLanguageMenuOpen" [attr.aria-label]="t.chooseLanguage"><span class="language-globe">◎</span> {{ locale.toUpperCase() }} <span class="language-caret">▼</span></button>
+        @if (isLanguageMenuOpen) { <div class="language-menu">@for (language of languages; track language.code) { <button type="button" [class.current]="language.code === locale" (click)="setLocale(language.code)">{{ language.label }}</button> }</div> }
+      </div>
+      <aside class="sidebar">
+        <section class="side-card profile-card">
+          <img class="avatar-frame" src="/images/ya.png" [alt]="t.name">
+          <p class="side-eyebrow">{{ t.hello }}</p><h2>{{ t.name }}</h2>
+          <p class="profile-caption">{{ t.caption }}</p>
+          <div class="online-status"><span></span> {{ t.online }}</div>
+        </section>
+        <nav class="side-card navigation" [attr.aria-label]="t.mySpace">
+          <h3>{{ t.mySpace }}</h3>
+          @for (section of t.nav; track section.id) {
+            <button type="button" class="nav-link" [class.active]="activeSection === section.id" (click)="selectSection(section.id)">
+              <span class="nav-icon">{{ section.icon }}</span>{{ section.label }}<span class="nav-chevron">›</span>
+            </button>
+          }
+        </nav>
+        <section class="side-card now-playing">
+          <div class="music-disc">♫</div>
+          <div class="now-playing-info">
+            <p class="side-eyebrow">{{ t.nowPlaying }}</p>
+            <strong>{{ currentTrack.title }}</strong>
+            <small>{{ autoplayBlocked ? t.autoplayBlocked : t.playlist }}</small>
+          </div>
+          <div class="player-controls" [attr.aria-label]="t.nowPlaying">
+            <button type="button" class="track-button" (click)="changeTrack(-1)" [attr.aria-label]="t.previous">|◀</button>
+            <button type="button" class="play-button" (click)="togglePlayback()" [attr.aria-label]="isPlaying ? t.pause : t.play">{{ isPlaying ? 'Ⅱ' : '▶' }}</button>
+            <button type="button" class="track-button" (click)="changeTrack(1)" [attr.aria-label]="t.next">▶|</button>
+          </div>
+          <audio #audioPlayer [src]="currentTrack.src" autoplay preload="auto" (ended)="onTrackEnded()"></audio>
+        </section>
+      </aside>
+
+      <section class="main-area">
+        <div class="welcome-banner">
+          <img class="welcome-image" src="/images/fruti.png" [alt]="t.heroAlt">
+          <div class="banner-copy">
+            <span class="welcome-label">{{ t.welcome }}</span>
+            <h1>{{ activeSectionLabel }}</h1>
+            <p>{{ t.tagline }}</p>
+            <button type="button" class="xp-button" (click)="selectSection('about')">{{ t.getToKnow }} <span>→</span></button>
+          </div>
+        </div>
+
+        @if (activeSection === 'home') {
+          <div class="content-grid">
+            <article class="xp-panel intro-panel">
+              <header class="panel-heading"><span>✿</span> {{ t.homeTitle }}</header>
+              <div class="panel-body"><h2>{{ t.greeting }}</h2>@for (paragraph of t.intro; track paragraph) { <p>{{ paragraph }}</p> }<button type="button" class="text-link" (click)="selectSection('about')">{{ t.readMore }} <span>→</span></button></div>
+            </article>
+            <article class="xp-panel facts-panel">
+              <header class="panel-heading"><span>✧</span> {{ t.factsTitle }}</header>
+              <div class="panel-body fact-list">@for (fact of t.facts; track fact.label) { <div><span>✦</span><p><small>{{ fact.label }}</small><strong>{{ fact.value }}</strong></p></div> }</div>
+            </article>
+            <article class="xp-panel interests-panel">
+              <header class="panel-heading"><span>◇</span> {{ t.thingsTitle }}</header>
+              <ul class="panel-body things-list">@for (thing of t.things; track thing) { <li>{{ thing }}</li> }</ul>
+            </article>
+            <article class="xp-panel guestbook-panel">
+              <header class="panel-heading"><span>▤</span> {{ t.guestbook }}</header>
+              <div class="panel-body guestbook-body"><div class="guestbook-icon">✎</div><p>{{ t.guestbookPrompt }}</p><button type="button" class="xp-button small" (click)="selectSection('contacts')">{{ t.sayHello }}</button></div>
+            </article>
+          </div>
+        } @else {
+          <article class="xp-panel section-panel">
+            <header class="panel-heading"><span>{{ activeSectionIcon }}</span> {{ activeSectionLabel }}</header>
+            <div class="panel-body section-placeholder">
+              @if (activeSection === 'about') { <h2>{{ t.aboutLead }}</h2><p>{{ t.aboutBody }}</p> }
+              @if (activeSection === 'skills') { <p>{{ t.skillsIntro }}</p>@for (group of t.skills; track group.category) { <section class="detail-group"><h3>{{ group.category }}</h3><ul>@for (skill of group.items; track skill) { <li>{{ skill }}</li> }</ul></section> } }
+              @if (activeSection === 'courses') { @for (group of t.courses; track group.category) { <section class="detail-group"><h3>{{ group.category }}</h3><ul>@for (course of group.items; track course) { <li>{{ course }}</li> }</ul></section> } }
+              @if (activeSection === 'contacts') { <div class="contact-links"><p><strong>GitHub:</strong> <a href="https://github.com/RavilKabirov" target="_blank" rel="noopener">github.com/RavilKabirov</a></p><p><strong>Instagram:</strong> <a href="https://www.instagram.com/ravilkabirov/" target="_blank" rel="noopener">instagram.com/ravilkabirov</a></p><p>{{ t.contactOutro }}</p></div> }
+              @if (activeSection === 'references') { <p>{{ t.referencesIntro }}</p><ul class="references-list">@for (reference of t.references; track reference.label) { <li>@if (reference.href) { <a [href]="reference.href" target="_blank" rel="noopener">{{ reference.label }}</a> } @else { <strong>{{ reference.label }}:</strong> {{ reference.detail }} }</li> }</ul> }
+            </div>
+          </article>
+        }
+        <footer class="site-footer"><span>© 2026 · {{ t.copyright }}</span><span>{{ t.footerNote }}</span><small class="privacy-note">{{ t.privacyNote }}</small></footer>
+      </section>
+    </div>
+    <footer class="statusbar"><span>{{ t.statusReady }}</span><span>{{ t.statusWonder }}</span></footer>
+  </main>
+  <div class="desktop-taskbar"><button class="start-button"><span>⊞</span> {{ t.start }}</button><div class="taskbar-open">◈ &nbsp;{{ t.taskTitle }}</div><div class="taskbar-tray"><span>◖</span><span>◎</span><time>12:42</time></div></div>
+</div>
+
+<section class="journey-section" id="journey" aria-labelledby="journey-heading">
+  <div class="cloud-divider" aria-hidden="true"><img src="/images/cloud-divider.png" alt=""></div>
+  <div class="journey-inner">
+    <p class="journey-kicker">{{ t.journeyKicker }}</p>
+    <h2 id="journey-heading">{{ t.journeyTitle }}</h2>
+    <p class="journey-intro">{{ t.journeyIntro }}</p>
+    <div class="journey-events">
+      <svg class="journey-route" viewBox="0 0 1000 1552" preserveAspectRatio="none" aria-hidden="true"><path class="journey-main-route" d="M42 20 H958 V1532 H42" /><path class="journey-branch" d="M700 20 V170" /><path class="journey-branch" d="M958 554 H820" /><path class="journey-branch" d="M958 950 H820" /><path class="journey-branch" d="M705 1532 V1440" /><circle cx="700" cy="20" r="9" /><circle cx="958" cy="554" r="9" /><circle cx="958" cy="950" r="9" /><circle cx="705" cy="1532" r="9" /></svg>
+      @for (item of t.journey; track item.title; let i = $index) {
+        <article class="journey-event" [class.reverse]="i % 2 === 1">
+          <div class="journey-copy"><span class="journey-index">{{ item.kicker }}</span><h3>{{ item.title }}</h3><p>{{ item.body }}</p></div>
+          <div class="xp-media-frame journey-frame"><picture class="xp-frame-art"><source media="(max-width: 1199px)" srcset="/images/xp-laptop.png"><img src="/images/xp-desktop.png" alt="" aria-hidden="true"></picture><div class="media-canvas"><img class="journey-photo" [src]="journeyPhotos[i]" [alt]="item.title"></div></div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="portfolio-world" id="projects" aria-labelledby="projects-heading">
+  <div class="cloud-divider" aria-hidden="true"><img src="/images/cloud-divider.png" alt=""></div>
+  <div class="portfolio-inner">
+    <p class="section-kicker">{{ t.projectsKicker }}</p>
+    <h2 id="projects-heading" class="portfolio-heading">{{ t.projectsTitle }}</h2>
+    <p class="section-intro">{{ t.projectsIntro }}</p>
+    @for (item of t.projects; track item.title; let i = $index) {
+      <article class="story-row" [class.reverse]="i % 2 === 1">
+        <div class="story-copy"><span class="story-index">{{ item.kicker }}</span><h3>{{ item.title }}</h3>@for (paragraph of item.body; track paragraph) { <p>{{ paragraph }}</p> }</div>
+        <div class="xp-media-frame"><picture class="xp-frame-art"><source media="(max-width: 570px)" srcset="/images/xp-phone.png"><source media="(max-width: 1199px)" srcset="/images/xp-laptop.png"><img src="/images/xp-desktop.png" alt="" aria-hidden="true"></picture><div class="media-canvas"><img class="portfolio-photo" [src]="projectImages[i]" [alt]="item.title"></div></div>
+      </article>
+    }
+  </div>
+</section>
+
+<section class="portfolio-world interests-world" id="interests" aria-labelledby="interests-heading">
+  <div class="cloud-divider" aria-hidden="true"><img src="/images/cloud-divider.png" alt=""></div>
+  <div class="portfolio-inner">
+    <p class="section-kicker">{{ t.interestsKicker }}</p>
+    <h2 id="interests-heading" class="portfolio-heading">{{ t.interestsTitle }}</h2>
+    <p class="section-intro">{{ t.interestsIntro }}</p>
+    @for (item of t.interests; track item.title; let i = $index) {
+      <article class="story-row" [class.reverse]="i % 2 === 1">
+        <div class="story-copy"><span class="story-index">{{ item.kicker }}</span><h3>{{ item.title }}</h3>@for (paragraph of item.body; track paragraph) { <p>{{ paragraph }}</p> }</div>
+        <div class="xp-media-frame"><picture class="xp-frame-art"><source media="(max-width: 570px)" srcset="/images/xp-phone.png"><source media="(max-width: 1199px)" srcset="/images/xp-laptop.png"><img src="/images/xp-desktop.png" alt="" aria-hidden="true"></picture><div class="media-canvas">
+          @if (i === 1) { <iframe class="portfolio-video" src="https://www.youtube-nocookie.com/embed/qQu5Ag8uQ68" [title]="t.musicVideoTitle" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe> }
+          @else { <img class="portfolio-photo" [src]="interestImages[i]" [alt]="item.title"> }
+        </div></div>
+      </article>
+    }
+  </div>
+</section>
