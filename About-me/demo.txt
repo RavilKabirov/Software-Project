@@ -1,6 +1,6 @@
 PROJECT: Ravil Kabirov - personal portfolio
 PUBLIC HTTPS URL: TODO - https://24b031823.freedev.app/
-FINAL COMMIT ID: TODO - ---
+FINAL COMMIT ID: TODO - 1d74b71783a6ffcfee31676baa4c329280e0df48
 LOGIN CREDENTIALS: None. The site has no login.
 KNOWN LIMITATIONS:
 - Browser autoplay with sound can be blocked; visitors may need to press Play.
